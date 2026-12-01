@@ -592,7 +592,7 @@ def main() -> int:
     k8s_md = (SKILL / "references/kubernetes.md").read_text()
     types = catalog_types(skill_md)
 
-    check(len(types) == 33, "catalog type count", f"found {len(types)}, expected 33")
+    check(len(types) == 34, "catalog type count", f"found {len(types)}, expected 34")
     for t in types:
         check((SKILL / f"references/{t}.md").exists(), f"no reference file for catalogued type `{t}`")
 
