@@ -28,7 +28,7 @@ config:
 - `environments` — names from the Statsig project's own environments (by default `development`, `staging`, `production`). Omit for every environment. Never an empty list, and no duplicates. A name the project does not have passes the API and fails the policy when Statsig refuses the key.
 - `target_app_id` / `secondary_target_app_ids` — Statsig target app IDs the key is limited to. Omit for every target app.
 
-Predefined privileges: **Server Secret Key** (`key_type: server`) and **Client API Key** (`key_type: client`), both for every environment and target app.
+Predefined privilege: **Server SDK** (`key_type: server`), for every environment and target app. A client key has no predefined privilege; create one with `key_type: client`.
 
 ## Required permissions on the auth principal
 
