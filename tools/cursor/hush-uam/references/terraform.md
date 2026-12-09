@@ -397,6 +397,16 @@ plan fails. A `.terraform.lock.hcl` that pins 1.32 or older keeps the old provid
 whatever the `version` constraint says, so tell the user to run
 `terraform init -upgrade`.
 
+## `db` on MongoDB Atlas grants
+
+An optional string in each `grants` block of `hush_mongodb_atlas_access_privilege`; left
+out, the grant applies to the credential's `db_name`. See `references/mongodb_atlas.md`
+for what it does. `db = ""` fails at plan time: leave the argument out instead.
+
+It arrives in provider 1.45.0; in 1.44.0 and older the argument does not
+exist and the plan fails. Tell the user to run `terraform init -upgrade` if a
+`.terraform.lock.hcl` holds an older provider.
+
 ## `engine = "redis_cloud"` on `hush_redis_access_credential`
 
 The engine and its arguments (`api_key`, `api_secret_key`/`api_secret_key_wo` with

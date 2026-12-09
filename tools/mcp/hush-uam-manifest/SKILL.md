@@ -162,6 +162,7 @@ plainly what was asked for and why it changed.
 | `statsig` credential type | — | 0.34.1 |
 | `unit` credential type | — | 0.35.1 |
 | `mongodb_atlas` privilege `builtin_roles` *(not enforced)* | — | after 0.33.2 |
+| `mongodb_atlas` grants sharing an action *(not enforced)* | — | 0.38.0 |
 | a secret store at all *(Terraform only)* | — | 0.21.0 |
 | an extended secret-store prefix *(Terraform only)* | — | 0.27.0 |
 
@@ -171,10 +172,11 @@ the access-manager version, and for `priority` the same chart also ships the CRD
 operator that Kubernetes needs. Those rows apply to both targets **except** the two
 marked *Terraform only*: secret stores have no Kubernetes counterpart at all.
 
-The row marked *not enforced* is the exception to "the API enforces it": nothing checks
-it, so below the floor neither `kubectl apply`, reconcile nor `terraform apply` fails.
-Raise it whenever the user picks the field, and say what happens instead; see
-[`references/mongodb_atlas.md`](references/mongodb_atlas.md#built-in-roles).
+The rows marked *not enforced* are the exception to "the API enforces it": nothing checks
+them, so below the floor neither `kubectl apply`, reconcile nor `terraform apply` fails.
+Raise them whenever the user's manifest needs them, and say what happens instead; see
+[`references/mongodb_atlas.md`](references/mongodb_atlas.md#built-in-roles) and
+[grants on other databases](references/mongodb_atlas.md#grants-on-other-databases).
 
 ### Terraform
 
@@ -205,6 +207,8 @@ Raise it whenever the user picks the field, and say what happens instead; see
   1.40.0. Its `hush-am` floor in the Compatibility table is **not** enforced, so it does
   not surface at `terraform apply`; see
   [`references/mongodb_atlas.md`](references/mongodb_atlas.md#built-in-roles).
+- `db` on `hush_mongodb_atlas_access_privilege` grants needs provider 1.45.0 or later;
+  see [`references/terraform.md`](references/terraform.md).
 
 Pin a provider version (`version = "~> 1.33"`); the repo's own examples do not, and an
 unpinned `source` upgrades silently.

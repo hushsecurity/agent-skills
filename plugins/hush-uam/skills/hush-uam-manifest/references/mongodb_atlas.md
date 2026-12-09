@@ -36,11 +36,35 @@ config:
     - privileges: [FIND, INSERT]      # uppercase snake-case; or ["all"] (lowercase)
       resource_type: collection        # or "database"
       resource_names: [my_collection]  # forbidden when resource_type=database
+      db: <database-name>              # optional; defaults to the credential's db_name
 ```
 
 Use `all` (lowercase) to grant every action allowed for the resource type.
 
-There is no `all_databases` here, unlike on `mongodb` grants: an Atlas grant always applies to the credential's `db_name`, and the API rejects the field.
+### Grants on other databases
+
+A grant applies to its `db`, or to the credential's `db_name` when `db` is left out. Grants with different `db`s let one credential, privilege and policy reach several databases of the cluster, with different actions on each; there is no need for a credential per database. Atlas users always authenticate against `admin`, so unlike `mongodb` there is no `auth_source` rule.
+
+```yaml
+config:
+  grants:
+    - privileges: [FIND, LIST_SEARCH_INDEXES]
+      resource_type: database
+      db: app
+    - privileges: [FIND]
+      resource_type: collection
+      resource_names: [events]
+      db: analytics
+```
+
+- `db` must be a MongoDB database name: 1 to 64 characters, none of `/\. "$*<>:|?` or a space. Leave it out rather than writing `db: ""`.
+- Needs a Hush release with grant databases: before it, the API rejects a grant with `db`. On Terraform, `db` needs provider 1.45.0 or later.
+- Grants that share an action, like `FIND` in both grants above, need chart hush-am 0.38.0 or later, and the API does not check it. With an older access manager the policy's credentials fail to create: Atlas refuses a role that names an action twice.
+- There is no `all_databases` here, unlike on `mongodb` grants, and the API rejects the field. Name each database in its own grant.
+
+### Search indexes
+
+`LIST_SEARCH_INDEXES` lets the user run `$listSearchIndexes` (`db.collection.getSearchIndexes()`). It takes effect only together with `FIND` on the same database or collection: `$listSearchIndexes` is an aggregation, and Atlas refuses it without `find`. Put both in the grant, or the policy delivers a user that cannot list the indexes. Like `db`, it needs a Hush release that accepts it.
 
 ### Built-in roles
 
@@ -64,11 +88,11 @@ config:
 
 Valid privileges for `resource_type: database`:
 
-`ANALYZE_SHARD_KEY`, `BYPASS_DOCUMENT_VALIDATION`, `CHANGE_STREAM`, `CLEAR_JUMBO_FLAG`, `COLL_MOD`, `COLL_STATS`, `COMPACT`, `CONVERT_TO_CAPPED`, `CREATE_COLLECTION`, `CREATE_INDEX`, `DB_HASH`, `DB_STATS`, `DROP_COLLECTION`, `DROP_DATABASE`, `DROP_INDEX`, `ENABLE_PROFILER`, `FIND`, `INSERT`, `KILL_ANY_CURSOR`, `LIST_COLLECTIONS`, `LIST_INDEXES`, `MOVE_CHUNK`, `RE_INDEX`, `REFINE_COLLECTION_SHARD_KEY`, `REMOVE`, `RENAME_COLLECTION_SAME_DB`, `RESHARD_COLLECTION`, `SPLIT_CHUNK`, `UPDATE`, `VALIDATE`.
+`ANALYZE_SHARD_KEY`, `BYPASS_DOCUMENT_VALIDATION`, `CHANGE_STREAM`, `CLEAR_JUMBO_FLAG`, `COLL_MOD`, `COLL_STATS`, `COMPACT`, `CONVERT_TO_CAPPED`, `CREATE_COLLECTION`, `CREATE_INDEX`, `DB_HASH`, `DB_STATS`, `DROP_COLLECTION`, `DROP_DATABASE`, `DROP_INDEX`, `ENABLE_PROFILER`, `FIND`, `INSERT`, `KILL_ANY_CURSOR`, `LIST_COLLECTIONS`, `LIST_INDEXES`, `LIST_SEARCH_INDEXES`, `MOVE_CHUNK`, `RE_INDEX`, `REFINE_COLLECTION_SHARD_KEY`, `REMOVE`, `RENAME_COLLECTION_SAME_DB`, `RESHARD_COLLECTION`, `SPLIT_CHUNK`, `UPDATE`, `VALIDATE`.
 
 Valid privileges for `resource_type: collection`:
 
-`ANALYZE_SHARD_KEY`, `BYPASS_DOCUMENT_VALIDATION`, `CHANGE_STREAM`, `CLEAR_JUMBO_FLAG`, `COLL_MOD`, `COLL_STATS`, `COMPACT`, `CONVERT_TO_CAPPED`, `CREATE_COLLECTION`, `CREATE_INDEX`, `DB_HASH`, `DROP_COLLECTION`, `DROP_INDEX`, `FIND`, `INSERT`, `KILL_ANY_CURSOR`, `LIST_INDEXES`, `MOVE_CHUNK`, `RE_INDEX`, `REFINE_COLLECTION_SHARD_KEY`, `REMOVE`, `RESHARD_COLLECTION`, `SPLIT_CHUNK`, `UPDATE`, `VALIDATE`.
+`ANALYZE_SHARD_KEY`, `BYPASS_DOCUMENT_VALIDATION`, `CHANGE_STREAM`, `CLEAR_JUMBO_FLAG`, `COLL_MOD`, `COLL_STATS`, `COMPACT`, `CONVERT_TO_CAPPED`, `CREATE_COLLECTION`, `CREATE_INDEX`, `DB_HASH`, `DROP_COLLECTION`, `DROP_INDEX`, `FIND`, `INSERT`, `KILL_ANY_CURSOR`, `LIST_INDEXES`, `LIST_SEARCH_INDEXES`, `MOVE_CHUNK`, `RE_INDEX`, `REFINE_COLLECTION_SHARD_KEY`, `REMOVE`, `RESHARD_COLLECTION`, `SPLIT_CHUNK`, `UPDATE`, `VALIDATE`.
 
 ## Required permissions on the auth principal
 
