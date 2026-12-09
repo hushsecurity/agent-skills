@@ -212,18 +212,23 @@ def check_secret_buckets(provider: Path, tf_md: str) -> None:
         if f:
             check(not f["has_wo"], f"`{t}` is claimed to have no secret but defines a _wo argument")
 
-    # The stated count of ExactlyOneOf types.
-    claimed = re.search(r"(\d+) of the 29 types mark the pair `ExactlyOneOf`", tf_md)
+    # The stated count of ExactlyOneOf types, and of the types it is out of.
+    claimed = re.search(r"(\d+) of the (\d+) types mark the pair `ExactlyOneOf`", tf_md)
+    check(claimed is not None, "terraform.md states the ExactlyOneOf count")
     if claimed:
-        actual = sum(
-            1
+        creds = [
+            d.removesuffix("_access_credential")
             for d in git_ls(provider, "internal/provider")
             if d.endswith("_access_credential")
-            and secret_facts(provider, d.removesuffix("_access_credential")).get("exactly_one_of")
-        )
+        ]
+        actual = sum(1 for t in creds if secret_facts(provider, t).get("exactly_one_of"))
         check(
             int(claimed.group(1)) == actual,
             f"terraform.md says {claimed.group(1)} types are ExactlyOneOf; the provider has {actual}",
+        )
+        check(
+            int(claimed.group(2)) == len(creds),
+            f"terraform.md counts {claimed.group(2)} types; the provider has {len(creds)}",
         )
 
 
@@ -587,7 +592,7 @@ def main() -> int:
     k8s_md = (SKILL / "references/kubernetes.md").read_text()
     types = catalog_types(skill_md)
 
-    check(len(types) == 33, "catalog type count", f"found {len(types)}, expected 33")
+    check(len(types) == 34, "catalog type count", f"found {len(types)}, expected 34")
     for t in types:
         check((SKILL / f"references/{t}.md").exists(), f"no reference file for catalogued type `{t}`")
 
