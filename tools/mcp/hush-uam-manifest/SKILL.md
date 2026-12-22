@@ -247,7 +247,10 @@ workload namespace and SA name.
   credential and policy, exactly one, and effectively immutable on credentials. Ask whether
   to manage `hush_deployment` here, reference a `hush_deployment` resource the repo already
   declares, look one up with a `data` source, or use a literal `dep-` ID. Then ask for the
-  name or ID that choice needs. Skip for Kubernetes, where the deployment is implicit.
+  name or ID that choice needs. When the configuration does not show the deployment's
+  `kind` (a lookup or a literal ID), ask whether it is `k8s` or `systemd`: a `systemd`
+  one takes only EC2 policies (`oidc_provider_id` with `aws-ec2:` criteria), which this
+  skill does not write yet, so tell the user rather than emit a policy. Skip for Kubernetes, where the deployment is implicit.
 - **Realm** — *Terraform only, and only when the repo has no `provider "hush"` block yet.*
   `US` (Recommended, the default) or `EU`. Skip when a provider block already exists.
 - **Version probe** — *conditional.*
@@ -268,7 +271,9 @@ workload namespace and SA name.
   - The pattern first: which identity dimensions to match? Common starter: `k8s:ns` +
     `k8s:sa`. Available: `k8s:ns`, `k8s:sa`, `k8s:pod-label` (requires `key`),
     `k8s:pod-name`, `k8s:container-name`. At least one required. These five are the
-    complete set on both targets — there are no cloud, host or process criteria.
+    criteria this skill writes. EC2 policies (`oidc_provider_id` with `aws-ec2:`
+    criteria, for workloads on an EC2 instance) are not covered yet; say so rather than
+    offering a `k8s:` policy for them. `jwt:` criteria are no longer accepted.
   - **Immediately after**, ask for each chosen criterion's value — workload namespace, SA
     name, label key+value.
 - **Delivery config** — type *and* item details together.

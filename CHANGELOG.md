@@ -30,6 +30,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- `hush-uam-manifest`: UAM policies also go on `systemd` deployments, the kind of a Linux VM running any Hush component, when an access manager is installed there. Such a deployment takes only EC2 policies (`oidc_provider_id` with `aws-ec2:` criteria) and refuses `k8s:` ones, and a `k8s` deployment refuses `aws-ec2:` criteria; `jwt:` criteria are no longer accepted. The skill does not author EC2 policies yet and tells the user so, asking for the deployment's kind when the configuration does not show it. `SKILL.md` no longer calls the five `k8s:` criteria the complete set. The API refuses a policy on a deployment without an installed access manager, so one declared in the same configuration needs a second apply. EC2 policies need a Hush release that accepts them, and on Terraform a provider release later than 1.49.0: 1.48.0 lacks `oidc_provider_id`, and 1.49.0 takes it only with `jwt:` criteria.
+
 - `tools/mcp/`: drop the interview mechanics. The copy no longer prescribes a question format, rounds or a reply shortcut, and the body loses *How to ask*, the `defaults` shortcut, *Batching strategy* and *Adding a new type*. In Ask Hush those rules produced 8 or 9 questions in one message, then a reply shortcut that picked a value the guide says to always ask. The agent now asks in its own way, under one kept rule: never invent a value the guide gives no default for.
 
 ### Fixed
