@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- `hush-uam-manifest`: the Terraform reference no longer says only `k8s` deployments carry UAM policies. A `systemd` deployment (an access manager on a VM) and a `serverless` one (on Fargate, not installable yet) take JWT policies (`oidc_provider_id` with `jwt:` criteria) and refuse `k8s:` ones; the skill does not author JWT policies yet and tells the user so. They need a Hush release that accepts them, and on Terraform a provider release later than 1.48.0, which lacks `oidc_provider_id`.
+
 ### Added
 
 - `hush-uam-manifest`: `db` on MongoDB Atlas grants and the `LIST_SEARCH_INDEXES` action. A grant applies to its `db`, or to the credential's `db_name` when left out, so one Atlas credential and policy can reach several databases with different actions on each. `LIST_SEARCH_INDEXES` takes effect only with `FIND` on the same resource, and the skill puts both in the grant. Both need a Hush release that accepts them; on Terraform, `db` needs provider 1.45.0 or later. Grants that share an action need chart hush-am 0.38.0 or later, which the API does not check, so the skill raises it.
