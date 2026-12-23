@@ -194,8 +194,17 @@ data "hush_deployment" "prod" {
 # ... deployment_ids = ["dep-01h8z9p7q2r5x3v6"]
 ```
 
-Only `k8s` deployments can carry UAM policies — the API rejects a policy on any other
-deployment kind, and refuses a mix of kinds.
+UAM policies go on `k8s`, `systemd` and `serverless` deployments; the API rejects any
+other kind, and refuses a mix of kinds in one policy.
+
+- A `systemd` deployment is an access manager on a VM (EC2, installed by the
+  `terraform-aws-am` module); `serverless` is the kind for an access manager on Fargate,
+  which has no install yet. Neither has SPIRE, so they take **only JWT policies**: ones
+  with `oidc_provider_id` and `jwt:` attestation criteria. A policy with `k8s:` criteria on
+  one is refused. This skill does not cover JWT policies yet; tell the user so rather than
+  emitting a `k8s:` policy for such a deployment.
+- `systemd` and `serverless` policies need a Hush release that accepts them, and on
+  Terraform a provider release later than 1.48.0, which lacks `oidc_provider_id`.
 
 `hush_deployment` exposes `password`, `token` and `image_pull_secret` as **sensitive
 computed** attributes. Never write them into an `output` without `sensitive = true`.
