@@ -101,6 +101,7 @@ plainly what was asked for and why it changed.
 | `github_app` credential type | — | 0.33.1 |
 | `statsig` credential type | — | 0.34.1 |
 | `unit` credential type | — | 0.38.0 |
+| `coralogix` credential type | — | 0.38.1 |
 | `mongodb_atlas` privilege `builtin_roles` *(not enforced)* | — | after 0.33.2 |
 | `mongodb_atlas` grants sharing an action *(not enforced)* | — | 0.38.0 |
 | a secret store at all *(Terraform only)* | — | 0.21.0 |
@@ -136,6 +137,10 @@ Raise them whenever the user's manifest needs them, and say what happens instead
 - `hush_unit_access_credential` and `hush_unit_access_privilege` need provider 1.45.0
   or later; on 1.44.0 or older the plan fails with an unsupported resource type. Tell
   the user to raise the `version` constraint and run `terraform init -upgrade`.
+- `hush_coralogix_access_credential` and `hush_coralogix_access_privilege` need a
+  provider release after 1.48.0; on 1.48.0 or older the plan fails with an unsupported
+  resource type. Tell the user to raise the `version` constraint and run
+  `terraform init -upgrade`.
 - `engine = "redis_cloud"` on `hush_redis_access_credential` needs provider 1.39.0 or
   later; see [`references/terraform.md`](references/terraform.md).
 - The type/engine floors above apply here too, but **only the `hush-am` chart column**.
@@ -490,6 +495,7 @@ On Terraform the type is the resource name: `hush_<type>_access_credential` and
 | `sendgrid` | yes | [`references/sendgrid.md`](references/sendgrid.md) | + `references/sendgrid-scopes.md` |
 | `statsig` | yes | [`references/statsig.md`](references/statsig.md) | Server or client SDK key; Console API key in the secret |
 | `unit` | yes | [`references/unit.md`](references/unit.md) | Org API token per workload; revocation is partial, see the file |
+| `coralogix` | yes | [`references/coralogix.md`](references/coralogix.md) | Observability; team or Send-Your-Data API key per policy version; root key in the secret |
 | `twilio` | yes | [`references/twilio.md`](references/twilio.md) | + `references/twilio-permissions.md` |
 | `temporal_cloud` | yes | [`references/temporal_cloud.md`](references/temporal_cloud.md) | Admin API key in the secret |
 | `kafka` | yes | [`references/kafka.md`](references/kafka.md) | Messaging; `native` or `aiven` engine, fixed at create |
