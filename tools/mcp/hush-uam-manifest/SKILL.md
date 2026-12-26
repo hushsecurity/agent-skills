@@ -160,6 +160,7 @@ plainly what was asked for and why it changed.
 | a non-zero policy `priority` | — | 0.29.0 |
 | `github_app` credential type | — | 0.33.1 |
 | `statsig` credential type | — | 0.34.1 |
+| `cloudflare` credential type | — | 0.34.2 |
 | `unit` credential type | — | 0.38.0 |
 | `coralogix` credential type | — | 0.38.1 |
 | `mongodb_atlas` privilege `builtin_roles` *(not enforced)* | — | after 0.33.2 |
@@ -194,6 +195,10 @@ Raise them whenever the user's manifest needs them, and say what happens instead
 - `hush_statsig_access_credential` and `hush_statsig_access_privilege` need a provider
   release after 1.41.0; on 1.41.0 or older the plan fails with an unsupported resource
   type. Tell the user to raise the `version` constraint and run `terraform init -upgrade`.
+- `hush_cloudflare_access_credential` and `hush_cloudflare_access_privilege` need
+  provider 1.44.0 or later; on 1.43.0 or older the plan fails with an unsupported
+  resource type. Tell the user to raise the `version` constraint and run
+  `terraform init -upgrade`.
 - `hush_unit_access_credential` and `hush_unit_access_privilege` need provider 1.45.0
   or later; on 1.44.0 or older the plan fails with an unsupported resource type. Tell
   the user to raise the `version` constraint and run `terraform init -upgrade`.
@@ -489,6 +494,7 @@ On Terraform the type is the resource name: `hush_<type>_access_credential` and
 | `salesforce` | yes | [`references/salesforce.md`](references/salesforce.md) | |
 | `sendgrid` | yes | [`references/sendgrid.md`](references/sendgrid.md) | + `references/sendgrid-scopes.md` |
 | `statsig` | yes | [`references/statsig.md`](references/statsig.md) | Server or client SDK key; Console API key in the secret |
+| `cloudflare` | yes | [`references/cloudflare.md`](references/cloudflare.md) | API token per policy version for most Cloudflare products, plus R2 S3 keys; root token in the secret |
 | `unit` | yes | [`references/unit.md`](references/unit.md) | Org API token per workload; revocation is partial, see the file |
 | `coralogix` | yes | [`references/coralogix.md`](references/coralogix.md) | Observability; team or Send-Your-Data API key per policy version; root key in the secret |
 | `twilio` | yes | [`references/twilio.md`](references/twilio.md) | + `references/twilio-permissions.md` |
