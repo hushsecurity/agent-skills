@@ -182,6 +182,7 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 - `facets_write`
 - `generate_log_reports`
 - `manage_log_reports`
+- `timeseries_query`
 
 ## DDSQL Editor
 
@@ -294,6 +295,7 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 
 ## Metrics
 
+- `metrics_read`
 - `metric_tags_write`
 - `host_tags_write`
 - `metrics_metadata_write`
