@@ -39,6 +39,11 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 - `continuous_profiler_pgo_read`
 - `debugger_write_pre_prod`
 - `apm_service_renaming_write`
+- `apm_workload_selection_read`
+- `apm_workload_selection_write`
+- `apm_service_health_config_write`
+- `apm_recommendations_notification_rules_read`
+- `apm_recommendations_notification_rules_write`
 
 ## Access Management
 
@@ -48,10 +53,29 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 - `org_management`
 - `org_connections_write`
 - `org_connections_read`
+- `user_self_profile_read`
 - `governance_console_read`
+- `user_self_profile_write`
 - `governance_console_write`
 - `org_group_read`
 - `org_group_write`
+- `telemetry_rules_read`
+- `telemetry_rules_create`
+- `telemetry_rules_activate`
+- `workload_identity_federation_write`
+- `workload_identity_federation_read`
+- `telemetry_quota_read`
+- `telemetry_quota_write`
+
+## Agent Observability
+
+- `llm_observability_read`
+- `llm_observability_write`
+- `ai_gateway_usage`
+- `ai_gateway_config_write`
+- `agent_console_read`
+- `ai_gateway_config_read`
+- `agent_console_write`
 
 ## App Builder & Workflow Automation
 
@@ -77,14 +101,16 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 - `agent_builder_read`
 - `agent_builder_write`
 - `agent_builder_run`
+- `execution_groups_write`
+- `execution_groups_read`
+- `agent_builder_external_mcp_write`
+- `agent_builder_external_mcp_resolve`
 
 ## Application Security
 
 - `ai_guard_evaluate`
-
-## Assistant
-
-- `assistant_access`
+- `ai_guard_view`
+- `ai_guard_write`
 
 ## Billing and Usage
 
@@ -94,24 +120,21 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 - `usage_edit`
 - `usage_notifications_read`
 - `usage_notifications_write`
+- `contract_read`
 
 ## Bits AI
 
 - `bits_investigations_read`
 - `bits_investigations_write`
-
-## Case and Incident Management
-
-- `incident_read`
-- `incident_write`
-- `incident_settings_read`
-- `incident_settings_write`
-- `incidents_private_global_access`
-- `cases_read`
-- `cases_write`
-- `incident_notification_settings_read`
-- `incident_notification_settings_write`
-- `cases_shared_settings_write`
+- `assistant_access`
+- `bits_dev_write`
+- `guardrails_read`
+- `guardrails_write`
+- `bits_data_analysis_read`
+- `bits_data_analysis_manage`
+- `bits_settings_org_write`
+- `bits_settings_personal_write`
+- `bits_data_analysis_write`
 
 ## Cloud Cost Management
 
@@ -119,6 +142,9 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 - `cloud_cost_management_write`
 - `generate_ccm_report_schedules`
 - `manage_ccm_report_schedules`
+- `ccm_budget_write`
+- `ccm_forecast_write`
+- `ccm_report_write`
 
 ## Cloud Network Monitoring
 
@@ -139,6 +165,7 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 - `security_monitoring_notification_profiles_write`
 - `security_monitoring_cws_agent_rules_read`
 - `security_monitoring_cws_agent_rules_write`
+- `appsec_vm_library_read`
 - `appsec_protect_read`
 - `appsec_protect_write`
 - `appsec_activation_read`
@@ -158,6 +185,10 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 - `security_monitoring_datasets_write`
 - `bits_security_analyst_write`
 - `bits_security_analyst_config_write`
+- `siem_entities_read`
+- `siem_entities_admin`
+- `siem_entities_notification`
+- `security_monitoring_signal_grouping_strategies_write`
 
 ## CoTerm
 
@@ -178,11 +209,13 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 
 ## Cross-Product Features
 
+- `timeseries_query`
 - `saved_views_write`
 - `facets_write`
+- `hosts_read`
 - `generate_log_reports`
 - `manage_log_reports`
-- `timeseries_query`
+- `published_analysis_read`
 
 ## DDSQL Editor
 
@@ -197,21 +230,48 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 - `dashboards_invite_share`
 - `dashboards_embed_share`
 - `embeddable_graphs_share`
+- `product_dashboards_write`
+
+## Data Observability
+
+- `data_observability_catalog_read`
+- `data_observability_catalog_write`
+- `data_observability_diff_config_write`
+- `data_observability_diff_write`
+- `data_observability_diff_result_read`
+- `data_observability_diff_config_read`
+- `data_observability_diff_read`
 
 ## Data Streams Monitoring
 
 - `data_streams_monitoring_capture_messages`
 - `data_streams_kafka_produce_message`
+- `data_streams_kafka_configure_topic`
+- `data_streams_kafka_create_topic`
+- `data_streams_kafka_delete_topic`
+- `data_streams_kafka_configure_consumer_group`
+- `data_streams_kafka_scope_write`
 
 ## Database Monitoring
 
 - `dbm_read`
 - `dbm_parameterized_queries_read`
 
+## Digital Experience Monitoring
+
+- `dem_journey_write`
+- `dem_journey_read`
+
 ## Disaster Recovery
 
 - `disaster_recovery_status_read`
 - `disaster_recovery_status_write`
+
+## End User Device Monitoring
+
+- `end_user_devices_read`
+- `end_user_devices_config_read`
+- `end_user_devices_config_write`
 
 ## Error Tracking
 
@@ -222,9 +282,12 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 
 ## Events
 
+- `events_read`
 - `event_correlation_config_read`
 - `event_correlation_config_write`
 - `event_config_write`
+- `events_write_pipelines`
+- `events_write_processors`
 
 ## Feature Flags
 
@@ -232,18 +295,28 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 - `feature_flag_config_read`
 - `feature_flag_environment_config_write`
 - `feature_flag_environment_config_read`
+- `feature_flag_approvals_override`
 
 ## Fleet Automation
 
 - `agent_flare_collection`
 - `agent_upgrade_write`
 - `fleet_policies_write`
+- `agent_install_write`
 
 ## Infrastructure
 
 - `cloudcraft_read`
 - `infrastructure_resource_policies_read`
 - `infrastructure_resource_policies_write`
+- `gpu_benchmarks_read`
+- `gpu_benchmarks_write`
+- `gpu_benchmarks_run`
+
+## Infrastructure as Code
+
+- `terraform_state_file_configurations_write`
+- `terraform_state_file_configurations_read`
 
 ## Integrations
 
@@ -261,11 +334,16 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 - `azure_configuration_edit`
 - `gcp_configuration_edit`
 - `oci_configuration_edit`
+- `repo_info_read`
+- `repo_settings_write`
+- `cloud_inventory_read`
+- `cloud_inventory_write`
 
-## LLM Observability
+## Live Debugger
 
-- `llm_observability_read`
-- `llm_observability_write`
+- `live_debugger_read`
+- `live_debugger_write`
+- `live_debugger_redaction_write`
 
 ## Log Management
 
@@ -285,6 +363,9 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 - `logs_read_workspaces`
 - `logs_write_workspaces`
 - `logs_read_config`
+- `logs_write_archive_search`
+- `apm_traces_from_logs_config_read`
+- `apm_traces_from_logs_config_write`
 - `logs_live_tail`
 - `logs_read_index_data`
 
@@ -295,10 +376,12 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 
 ## Metrics
 
-- `metrics_read`
 - `metric_tags_write`
+- `metrics_read`
+- `late_metrics_config_write`
 - `host_tags_write`
 - `metrics_metadata_write`
+- `metric_percentiles_write`
 
 ## Monitors
 
@@ -306,6 +389,8 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 - `monitors_write`
 - `monitors_downtime`
 - `monitor_config_policy_write`
+- `monitors_draft_write`
+- `monitor_notification_rules_write`
 
 ## Network Device Monitoring
 
@@ -316,6 +401,17 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 - `ndm_device_tags_write`
 - `ndm_geomap_locations_write`
 - `ndm_device_config_read`
+- `ndm_device_config_write`
+- `ndm_enrollment_read`
+- `ndm_enrollment_write`
+- `ndm_credential_write`
+
+## Network Path
+
+- `network_path_config_read`
+- `network_path_config_settings_read`
+- `network_path_config_settings_write`
+- `network_path_test_run`
 
 ## Notebooks
 
@@ -379,11 +475,24 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 - `rum_retention_filters_read`
 - `rum_retention_filters_write`
 - `rum_settings_write`
+- `rum_rehydration_filter_read`
+- `rum_rehydration_filter_write`
+- `rum_rehydration_index`
+- `session_replay_heatmap_write`
 
 ## Reference Tables
 
 - `reference_tables_write`
 - `reference_tables_read`
+
+## Remote Configuration
+
+- `remote_configuration_read`
+
+## Security Testing
+
+- `security_testing_read`
+- `security_testing_write`
 
 ## Serverless
 
@@ -411,6 +520,7 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 - `ci_visibility_pipelines_write`
 - `quality_gate_rules_read`
 - `quality_gate_rules_write`
+- `static_analysis_settings_read`
 - `static_analysis_settings_write`
 - `cd_visibility_read`
 - `dora_settings_write`
@@ -422,12 +532,18 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 - `dora_metrics_read`
 - `code_coverage_read`
 - `dora_metrics_write`
+- `deployment_gates_read`
+- `deployment_gates_write`
+- `deployment_gates_evaluate`
 
 ## Status Pages
 
 - `status_pages_settings_read`
 - `status_pages_settings_write`
 - `status_pages_incident_write`
+- `status_pages_public_page_publish`
+- `status_pages_internal_page_publish`
+- `status_pages_private_page_publish`
 
 ## Synthetic Monitoring
 
@@ -439,6 +555,8 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 - `synthetics_write`
 - `synthetics_default_settings_read`
 - `synthetics_default_settings_write`
+- `synthetics_downtime_read`
+- `synthetics_downtime_write`
 
 ## Teams
 
@@ -449,3 +567,18 @@ Complete list of valid `scopes[]` values for an `AccessPrivilege` of type `datad
 - `watchdog_alerts_write`
 - `external_provider_status_notifications_read`
 - `external_provider_status_notifications_write`
+
+## Work and Incident Management
+
+- `incident_read`
+- `incident_write`
+- `incident_settings_read`
+- `incident_settings_write`
+- `incidents_private_global_access`
+- `cases_read`
+- `cases_write`
+- `incident_notification_settings_read`
+- `incident_notification_settings_write`
+- `cases_shared_settings_write`
+- `incident_postmortems_write`
+- `incident_documents_write`

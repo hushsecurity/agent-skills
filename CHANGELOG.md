@@ -8,6 +8,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- `hush-uam-manifest`: every scope on Datadog's [permissions list](https://docs.datadoghq.com/account_management/rbac/permissions/#permissions-list), such as `events_read`, which lets a key search events. The added scopes need a Hush release that accepts them.
+
 - `hush-uam-manifest`: the Datadog `metrics_read` and `timeseries_query` scopes, which let a key list metrics and query them. Both need a Hush release that accepts them.
 
 - `hush-uam-manifest`: the `cloudflare` credential and privilege type. The credential holds a Cloudflare account API token with only `Account API Tokens Write` and its `account_id`; Hush creates an account API token per policy version with the privilege's `grants`, each a set of permission groups on the account, zones, R2 buckets or Workers, limited to a required `client_ip` filter, and deletes it when the version is revoked. The same token is delivered as R2 S3 keys with the endpoint of the privilege's jurisdiction. Hush creates no Cloudflare privileges; the reference offers common group sets as presets. On Kubernetes, deleting `client_ip` from a manifest keeps the stored filter, so the reference clears it with `all_ips: true`, and every update of the credential CR sends the root token again, which issues a new token to every policy. The floor is chart hush-am 0.34.2, and on Terraform provider 1.44.0. New `references/cloudflare.md` reference file and catalog entry in `SKILL.md`.
