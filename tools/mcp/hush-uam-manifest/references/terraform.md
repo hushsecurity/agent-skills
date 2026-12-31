@@ -194,8 +194,22 @@ data "hush_deployment" "prod" {
 # ... deployment_ids = ["dep-01h8z9p7q2r5x3v6"]
 ```
 
-Only `k8s` deployments can carry UAM policies — the API rejects a policy on any other
-deployment kind, and refuses a mix of kinds.
+UAM policies go on `k8s` and `systemd` deployments with an installed access manager. The
+API rejects a deployment without one, any other kind, and a mix of kinds in one policy.
+A deployment declared in the same configuration has no access manager at its first
+apply, so its policies need a second apply once the access manager is installed.
+
+- `systemd` is the kind of a Linux VM running any Hush component: the sensor, the
+  connector, the agent gateway or the access manager. An access manager there has no
+  SPIRE, so it takes **only EC2 policies**: ones with `oidc_provider_id` and `aws-ec2:`
+  attestation criteria, which match the AWS token of a workload on an EC2 instance. A
+  policy with `k8s:` criteria on one is refused, and so is one with `aws-ec2:` criteria
+  on a `k8s` deployment. `jwt:` criteria are no longer accepted. This skill does not
+  cover EC2 policies yet; tell the user so rather than emitting a `k8s:` policy for such
+  a deployment.
+- Policies on `systemd` deployments need a Hush release that accepts them, and on
+  Terraform a provider release later than 1.49.0. 1.48.0 lacks `oidc_provider_id`,
+  and 1.49.0 takes it only with `jwt:` criteria, refusing `aws-ec2:` ones at plan time.
 
 `hush_deployment` exposes `password`, `token` and `image_pull_secret` as **sensitive
 computed** attributes. Never write them into an `output` without `sensitive = true`.
